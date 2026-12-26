@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>goodnight, you</title>
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(#0b1030,#3b2a6e,#a35c9a);color:#fff;font:20px/1.5 "Comic Sans MS","Chalkboard SE",cursive;text-align:center;overflow-x:hidden;transition:filter 2s}
+body.sleep{filter:brightness(.45)}
+main{position:relative;max-width:390px;margin:auto;padding:24px 18px}
+button{font:inherit;cursor:pointer;border:3px solid #fff;border-radius:18px 8px 16px 10px;background:#ffe38a;color:#2b1d52;padding:8px 20px;margin:8px}
+#moon{font-size:90px;background:none;border:0;animation:float 3s ease-in-out infinite}
+#env{font-size:100px;background:none;border:0;animation:wiggle 1.5s infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(-8deg)}}
+@keyframes wiggle{50%{transform:rotate(9deg) scale(1.08)}}
+#letter{background:#fff6dc;color:#3a2a55;border-radius:12px;padding:18px;text-align:left;white-space:pre-line;box-shadow:0 0 30px #ffe38a;transform:rotate(-1.5deg);animation:pop .6s}
+@keyframes pop{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+[hidden]{display:none!important}
+.star{position:fixed;background:none;border:0;padding:4px;margin:0;color:#fff3a8;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}}
+#wish{min-height:3em}
+</style>
+</head>
+<body>
+<main>
+<button id="moon" aria-label="moon">🌙</button>
+<h1>the stars stayed up to say goodnight ✨</h1>
+<p id="wish" aria-live="polite">tap the stars for little wishes ✨</p>
+<button id="env" aria-label="open your letter">💌</button>
+<div id="letter" hidden></div>
+<button id="lamp" hidden>turn off the lamp 💡</button>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const text = `hi Erica,
+
+I hope your day was kind to you. If it wasn’t, that’s okay, you made it through and you can rest now.
+
+I may be far, but I wanted to be the one to say goodnight.
+
+Whatever is on your mind, you don’t have to carry it all tonight. You matter, and I’m glad I met you. Sleep well.
+
+– Ja 🌷`;
+const wishes = ["sweet dreams 💫","no overthinking tonight","may your pillow stay cold","I hope you smile before you sleep","drink water, then sleep 💧","tomorrow will be kind to you","rest well, pretty"];
+for(let i=0;i<22;i++){
+  const s = document.createElement('button');
+  s.className = 'star';
+  s.textContent = '★';
+  s.setAttribute('aria-label','wish');
+  s.style.cssText = `left:${Math.random()*92}vw;top:${Math.random()*92}vh;font-size:${14+Math.random()*16}px;animation-delay:${Math.random()*2}s`;
+  s.onclick = () => $('wish').textContent = wishes[i % wishes.length];
+  document.body.prepend(s);
+}
+$('moon').onclick = () => $('wish').textContent = 'the moon says goodnight too 🌙';
+$('env').onclick = () => {
+  $('env').hidden = true;
+  $('letter').hidden = false;
+  const chars = Array.from(text);
+  let n = 0;
+  const t = setInterval(() => {
+    $('letter').textContent += chars[n++];
+    if(n === chars.length){ clearInterval(t); $('lamp').hidden = false; }
+  }, 35);
+};
+$('lamp').onclick = () => {
+  const off = document.body.classList.toggle('sleep');
+  $('lamp').textContent = off ? 'turn it back on 💡' : 'turn off the lamp 💡';
+  $('wish').textContent = off ? 'goodnight. you did enough today. you can rest now, and I hope you feel cared for, even from far away 🤍' : 'still awake? hehe';
+};
+</script>
+</body>
+</html>
